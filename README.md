@@ -41,4 +41,6 @@ dupin ext test .
 
 Use `dupin ext dev .` to install a watched development copy while editing.
 
+Pull requests and pushes to `main` run the type check and unit tests. Pushing a `v*` tag checks that it matches `package.json`, runs the same checks, packages the extension, and creates or updates the GitHub Release. The release workflow can also be run manually for an existing version tag.
+
 Add a new backend by implementing the `PackageManager` interface under `src/managers/` and registering it in `src/managers/index.ts`.
