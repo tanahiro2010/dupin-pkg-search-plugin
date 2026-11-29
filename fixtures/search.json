@@ -1,6 +1,6 @@
 {
 	"fixture": 1,
-	"description": "Greets the name typed after the keyword, and Enter copies the greeting.",
+	"description": "Shows the package-search syntax before a package name is entered.",
 	"environment": {
 		"now": "2026-01-01T09:00:00Z",
 		"seed": 1,
@@ -14,30 +14,16 @@
 	},
 	"steps": [
 		{
-			"query": "Dupin",
+			"query": "npm",
 			"expect": {
 				"rows": [
 					{
-						"actions": [
-							{
-								"copy": "Hello, Dupin!",
-								"title": "Copy"
-							}
-						],
 						"id": "#0",
-						"subtitle": "Enter copies it",
-						"title": "Hello, Dupin!"
+						"title": "Search npm packages",
+						"subtitle": "Type a package name or keyword after “npm”."
 					}
 				],
 				"selected": 0
-			}
-		},
-		{
-			"activate": "Copy",
-			"expect": {
-				"effect": {
-					"copy": "Hello, Dupin!"
-				}
 			}
 		}
 	]

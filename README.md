@@ -1,33 +1,44 @@
-# Pkg Search
+# Package Search
 
-A [Dupin](https://github.com/x-ryoppippi/dupin) extension. Type `pkg-search`, a space and a name to greet it; Enter copies the greeting.
+A Dupin extension for searching packages from npm, PyPI, RubyGems, crates.io, Go Modules, Maven Central, NuGet, and Packagist.
+
+## Usage
+
+Type `pkg-s <manager> <query>`:
+
+```text
+pkg-s npm react
+pkg-s pip requests
+pkg-s gem rails
+pkg-s cargo serde
+pkg-s go github.com/stretchr/testify
+pkg-s maven guava
+pkg-s nuget Newtonsoft.Json
+pkg-s composer monolog
+```
+
+Choose a result to open its registry page. Use **Copy install command** to copy the command for the selected manager. The extension never installs packages.
+
+Search results mark exact package-name matches. When the registry returns other candidates but no exact match, the extension says so and lists those candidates. PyPI and Go use ecosyste.ms exact-name lookups; when no exact package is available, the extension links to the registry search page.
+
+## Data sources and attribution
+
+Search results come from each registry's public API. PyPI and Go package metadata lookups use [ecosyste.ms Packages](https://packages.ecosyste.ms/). ecosyste.ms API data is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); this extension attributes the source here.
+
+Queries are sent to the selected registry service. The extension does not store search history or package data.
 
 ## Develop
 
-```sh
-dupin ext dev .
-```
-
-`dev` checks the package and publishes a development copy to Dupin's extensions folder whenever a file changes. Turn on **Extensions folder** in Settings → Extensions to try it in the launcher. A change that fails to build or check is reported here, and Dupin keeps the last good copy.
+Dupin loads the TypeScript entry module directly. It does not run a package manager when installing an extension, so the runtime source and `dupin.d.ts` are included in the repository.
 
 ```sh
+npm ci
+npm run check
+npm test
 dupin ext check .
-dupin ext run . --query Dupin
-```
-
-## Test
-
-```sh
 dupin ext test .
-dupin ext render . fixtures/search.json search.png
 ```
 
-`fixtures/search.json` types a query, chooses an action and states what the extension should answer. `test` replays every fixture in `fixtures/` through the extension host, with the fixture's fixed clock, random seed, locale and time zone, and shows what differs; `--update` rewrites the expectations from what the extension answers now. `render` draws the panel after a fixture's last step as a PNG.
+Use `dupin ext dev .` to install a watched development copy while editing.
 
-`dupin.icon` in `package.json` is the icon on the keyword chip, in Settings and on rows without one of their own: an SF Symbol, such as `sf:puzzlepiece.extension`, or an image in the package, such as `assets/icon.png`.
-
-[`dupin.d.ts`](./dupin.d.ts) describes the API; after updating Dupin, `dupin ext types .` replaces it with the new one. Dupin runs JavaScript, and TypeScript once it has erased the types: no Node built-ins, files, network or processes.
-
-## Share
-
-Push the repository to GitHub and add the `dupin-extension` topic, which Dupin's discovery lists. Dupin installs from Git, pinned to a commit, and never runs a build or a package manager, so commit the module that `dupin.main` names.
+Add a new backend by implementing the `PackageManager` interface under `src/managers/` and registering it in `src/managers/index.ts`.
