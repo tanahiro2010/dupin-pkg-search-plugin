@@ -1,0 +1,12 @@
+{
+	"name": "pkg-search",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"keywords": ["dupin-extension"],
+	"dupin": {
+		"title": "Pkg Search",
+		"keyword": "pkg-search",
+		"icon": "sf:puzzlepiece.extension"
+	}
+}
